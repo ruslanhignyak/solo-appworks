@@ -1,0 +1,256 @@
+:root {
+    color-scheme: dark;
+    --background: #15181c;
+    --surface: #20242a;
+    --diagram: #20232b;
+    --text: #f1f5f9;
+    --secondary: #b7c1cd;
+    --muted: #929aa5;
+    --border: #414851;
+    --selected: #aeb8c5;
+    --accent: #5aa56d;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--background);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    color: var(--secondary);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--selected);
+    outline-offset: 4px;
+}
+
+.shell {
+    width: min(100% - 40px, 1024px);
+    margin-inline: auto;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+}
+
+.languages {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.languages a {
+    padding-block: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--muted);
+}
+
+.languages a[aria-current="true"] {
+    color: var(--text);
+    box-shadow: inset 0 -2px var(--selected);
+}
+
+main {
+    padding-block: 40px 48px;
+}
+
+.intro {
+    max-width: 700px;
+    margin-bottom: 32px;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.intro p {
+    color: var(--secondary);
+    margin-top: 14px;
+    max-width: 63ch;
+}
+
+.contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding-block: 16px;
+    border-block: 1px solid var(--border);
+    margin-bottom: 28px;
+}
+
+.contents a {
+    font-size: 14px;
+}
+
+.section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    margin-top: 20px;
+    scroll-margin-top: 20px;
+}
+
+.section h2 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.section p {
+    color: var(--secondary);
+}
+
+.section p + p {
+    margin-top: 12px;
+}
+
+.illustrated {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+}
+
+.diagram {
+    display: block;
+    background: var(--diagram);
+    width: 100%;
+    max-width: 410px;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 12px;
+}
+
+.formula {
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.5;
+    margin-top: 18px;
+    padding-left: 13px;
+    border-left: 3px solid var(--accent);
+}
+
+.control-list {
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+.control-list div + div {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.control-list dt {
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.control-list dd {
+    color: var(--secondary);
+    margin: 0;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-block: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 680px) {
+    .shell {
+        width: calc(100% - 32px);
+    }
+
+    .header-inner {
+        min-height: 64px;
+    }
+
+    main {
+        padding-block: 28px 32px;
+    }
+
+    .intro {
+        margin-bottom: 24px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .illustrated {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .section h2 {
+        font-size: 20px;
+    }
+
+    .diagram {
+        max-width: 360px;
+    }
+}
